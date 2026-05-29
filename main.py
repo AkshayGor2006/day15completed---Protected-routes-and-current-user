@@ -1,14 +1,13 @@
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 
-from app.models.user_model import Base
 from app.database import engine
-
-from app.routers.user_router import router as user_router
+from app.models.user_model import Base
 from app.routers.auth_router import router as auth_router
+from app.routers.user_router import router as user_router
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI()
+app = FastAPI(title="Day 13 Auth API")
 
 app.include_router(user_router)
 app.include_router(auth_router)
